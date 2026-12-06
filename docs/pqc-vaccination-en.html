@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verified vaccination</title>
+<style>
+  body{font:1rem system-ui,sans-serif;line-height:1.5;background:#eff4f7;color:#172b3d;margin:0}
+  main{max-width:42rem;margin:2rem auto;padding:0 1rem}
+  article,dialog{background:#fff;border:1px solid #bfced8;border-radius:.8rem;padding:1.25rem;margin-block:1rem}
+  h2{margin-top:0}small{font-weight:400}
+  .coding{background:#d9edf3;color:#15445b;border-radius:.35rem;padding:.2rem .55rem;font-weight:600}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.5rem;margin-bottom:0}dd{margin:0}
+  button{font:inherit;background:#04556e;color:white;border:0;border-radius:.35rem;padding:.55rem .9rem;cursor:pointer}
+  dialog{margin:auto;max-width:min(38rem,80vw)}dialog::backdrop{background:#122a4788}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:55vh;overflow:auto}
+</style>
+<main>
+  <nav aria-label="SOSChain"><a href="./">SOSChain</a> · <a href="pqc-vaccination-es.html" lang="es" hreflang="es">Español</a></nav>
+  <h1>Verified vaccination</h1>
+  <article>
+      <h2>Tetanus and diphtheria (Td, adults)</h2>
+      <span class="coding">CVX 113</span>
+      <dl><dt>Date</dt><dd><time datetime="2026-12-06">6 December 2026</time></dd>
+      <dt>Status</dt><dd>Completed</dd>
+      <dt>Lot</dt><dd>DEMO</dd></dl>
+    </article>
+  <button type="button" id="view">View signed claims</button>
+  <dialog aria-labelledby="claims-title">
+    <h2 id="claims-title">View signed claims</h2>
+    <pre tabindex="0">{
+  &quot;data&quot;: [
+    {
+      &quot;type&quot;: &quot;org.hl7.fhir.api.Patient&quot;,
+      &quot;id&quot;: &quot;resource:0&quot;,
+      &quot;attributes&quot;: {
+        &quot;identifier&quot;: &quot;did:web:person.example.invalid:card:00000000-0000-4000-8000-000000000001&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;org.hl7.fhir.api.Organization&quot;,
+      &quot;id&quot;: &quot;resource:1&quot;,
+      &quot;attributes&quot;: {
+        &quot;identifier&quot;: &quot;did:web:example.invalid:clinic&quot;
+      }
+    },
+    {
+      &quot;type&quot;: &quot;org.hl7.fhir.api.Immunization&quot;,
+      &quot;id&quot;: &quot;resource:2&quot;,
+      &quot;attributes&quot;: {
+        &quot;patient&quot;: &quot;resource:0&quot;,
+        &quot;performer&quot;: &quot;resource:1&quot;,
+        &quot;date&quot;: &quot;2026-12-06&quot;,
+        &quot;status&quot;: &quot;completed&quot;,
+        &quot;lot-number&quot;: &quot;DEMO&quot;,
+        &quot;vaccine-code&quot;: &quot;org.hl7.fhir.sid.cvx|113&quot;
+      }
+    }
+  ]
+}</pre>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+<p>The PDF contains two pages, one for each part of the credential.</p><ul><li><a href="pqc-vaccination.pdf">Download the PDF with both QR codes</a></li><li><a href="pqc-vaccination-key.json">Download the public verification key</a></li><li><a href="https://github.com/antifraudservices/antifraud-data-utils-ts/tree/2641a9fc5ee4532bdde47135a84b9067ef7aced8/tools/pqc-card-cli">Reproduce verification with Node.js</a></li></ul>
+</main>
+<script>document.getElementById('view').addEventListener('click', () => document.querySelector('dialog').showModal())</script>
+</html>

@@ -70,6 +70,10 @@ else
     assets/soschain-logo.svg
     assets/soschain-network-hero-v1.png
     assets/soschain-video-2025-en.jpg
+    docs/pqc-vaccination.pdf
+    docs/pqc-vaccination-key.json
+    docs/pqc-vaccination-es.html
+    docs/pqc-vaccination-en.html
     docs/index.html
     docs/SOSChain-information-ES.pdf
     docs/SOSChain-information-EN.pdf
