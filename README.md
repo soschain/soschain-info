@@ -23,6 +23,14 @@ La página pública de información está en `https://soschain.app/docs/` y enla
 
 La página inglesa principal (`/`) y la española (`/es.html`) muestran también una vista previa de las tres páginas del PDF en `#information` y `#informacion`.
 
+### Etiquetas de credenciales poscuánticas
+
+Las vistas de vacunación en [`docs/`](docs/index.html) muestran un código QR cada vez. Los PDF tienen dos páginas de 70 × 80 mm y se imprimen a tamaño real, al 100 %. El QR V27-L conserva sus 665 píxeles a 300 ppp, con un ancho de 56,30 mm incluida la zona blanca y 6,85 mm libres a cada lado de la etiqueta.
+
+El pie de la etiqueta usa el tipo de recurso, la fecha ISO y el código firmado en formato `sistema|código`. Una fecha sin hora conserva su precisión. Una fecha con hora y zona se presenta en UTC con `Z`. Las etiquetas de función profesional usan el código del rol y las de identidad el `did:web` y la numeración de la tarjeta cuando está presente.
+
+Para regenerar el ejemplo firmado de vacunación, instala las dependencias con `npm ci` y ejecuta `npm run build:pqc-labels` con Node 26 y Poppler (`pdfimages` y `pdftoppm`). El generador lee el ejemplo del paquete público `pqc-card-cli`, conserva las imágenes originales y vuelve a verificar la firma de las dos ediciones del PDF.
+
 ## Publicación
 
 La publicación por FTPS se realiza siempre con sustitución atómica:

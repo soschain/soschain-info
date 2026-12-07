@@ -14,8 +14,11 @@
   dialog{margin:auto;max-width:min(38rem,80vw)}dialog::backdrop{background:#122a4788}
   pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:55vh;overflow:auto}
 </style>
+<link rel="stylesheet" href="pqc-vaccination.css">
 <main>
-  <nav aria-label="SOSChain"><a href="./">SOSChain</a> · <a href="pqc-vaccination-en.html" lang="en" hreflang="en">English</a></nav>
+      <header class="masthead"><a href="./" aria-label="SOSChain"><img src="../assets/soschain-logo.svg" width="75" alt="SOSChain"></a>
+        <a href="pqc-vaccination-en.html" lang="en" hreflang="en">English</a></header>
+      <p class="credential-title">SOSChain Post-Quantum Credential</p>
   <h1>Vacunación verificada</h1>
   <article>
       <h2>Tétanos y difteria (Td, adultos) <small lang="en">(Tetanus and diphtheria (Td, adults))</small></h2>
@@ -59,7 +62,28 @@
 }</pre>
     <form method="dialog"><button>Cerrar</button></form>
   </dialog>
-<p>El PDF contiene dos páginas, una por cada parte de la credencial.</p><ul><li><a href="pqc-vaccination.pdf">Descargar PDF con los dos códigos QR</a></li><li><a href="pqc-vaccination-key.json">Descargar clave pública de verificación</a></li><li><a href="https://github.com/antifraudservices/antifraud-data-utils-ts/tree/2641a9fc5ee4532bdde47135a84b9067ef7aced8/tools/pqc-card-cli">Reproducir la verificación con Node.js</a></li></ul>
-</main>
+<section class="qr-section" aria-labelledby="scan-title">
+    <h2 id="scan-title">Escanea la credencial</h2>
+    <fieldset><legend>Parte del código QR</legend>
+      <input type="radio" name="qr-part" id="part-one" checked><label for="part-one">Parte 1 de 2</label>
+      <input type="radio" name="qr-part" id="part-two"><label for="part-two">Parte 2 de 2</label>
+      <figure class="qr-panel qr-1">
+    <figcaption><strong>Parte 1 de 2</strong><span>QR V27-L · ML-DSA-44</span></figcaption>
+    <img src="pqc-vaccination-part-1.png" width="665" height="665" alt="QR · Parte 1 de 2">
+    <div class="label-data"><div>Immunization · 2026-12-06</div><div>org.hl7.fhir.sid.cvx|113</div></div>
+  </figure>
+      <figure class="qr-panel qr-2">
+    <figcaption><strong>Parte 2 de 2</strong><span>QR V27-L · ML-DSA-44</span></figcaption>
+    <img src="pqc-vaccination-part-2.png" width="665" height="665" alt="QR · Parte 2 de 2">
+    <div class="label-data"><div>Immunization · 2026-12-06</div><div>org.hl7.fhir.sid.cvx|113</div></div>
+  </figure>
+    </fieldset>
+    <p>Dos etiquetas de 70 × 80 mm. Imprime a tamaño real (100 %) y escanea las dos partes.</p>
+    <a class="print-link" href="pqc-vaccination.pdf">Descargar etiquetas PDF</a>
+  </section>
+      <nav class="verification-links" aria-label="Clave pública de verificación">
+        <a href="pqc-vaccination-key.json">Clave pública de verificación</a>
+        <a href="https://github.com/antifraudservices/antifraud-data-utils-ts/tree/2641a9fc5ee4532bdde47135a84b9067ef7aced8/tools/pqc-card-cli">Verificación con Node.js</a>
+      </nav></main>
 <script>document.getElementById('view').addEventListener('click', () => document.querySelector('dialog').showModal())</script>
 </html>
