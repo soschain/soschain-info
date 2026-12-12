@@ -79,6 +79,8 @@ else
     docs/pqc-vaccination-es.html
     docs/pqc-vaccination-en.html
     docs/index.html
+    docs/SOSChain-visual-presentation-2026-12-ES.pdf
+    docs/SOSChain-visual-presentation-2026-12-EN.pdf
     docs/SOSChain-information-ES.pdf
     docs/SOSChain-information-EN.pdf
     docs/previews/SOSChain-information-ES-page-1.png

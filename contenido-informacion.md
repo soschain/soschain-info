@@ -78,7 +78,7 @@ Formato: tres páginas A4 horizontales independientes. Cada página puede amplia
 
 ### Página 1: tarjeta, índice y datos para emergencias
 
-La cabecera invita a crear la Tarjeta de Salud Unificada y la define como un identificador de salud unificado para personas o animales. La pertenencia a Global Data Care y el servicio de Fundación UNID aparecen como contexto secundario al pie.
+La cabecera invita a crear la Tarjeta de Salud Unificada y la define como un identificador de salud unificado para personas o animales. La conexión al espacio de datos europeo Global DataCare y el servicio de Fundación UNID aparecen como contexto secundario al pie.
 
 1. La tarjeta es el identificador de salud unificado de una persona o un animal y permite asociar otros identificadores de salud.
 2. El índice se explica como el índice de un libro: contiene enlaces que indican dónde están los datos reales. Las organizaciones verificadas del espacio de datos pueden actualizarlo.

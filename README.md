@@ -19,7 +19,7 @@ El documento informativo está en `http://localhost:8090/diptico.html`. Consta d
 
 La edición inglesa está en `http://localhost:8090/diptico-en.html` y conserva las mismas tres páginas A4 horizontales.
 
-La página pública de información está en `https://soschain.app/docs/` y enlaza los PDF en español e inglés.
+El [histórico de presentaciones](docs/index.html) reúne los PDF en español e inglés por fecha. La presentación visual de diciembre de 2026 tiene doce páginas y el resumen de octubre de 2026 tiene tres.
 
 La página inglesa principal (`/`) y la española (`/es.html`) muestran también una vista previa de las tres páginas del PDF en `#information` y `#informacion`.
 

@@ -31,11 +31,11 @@ test('is a Spanish SOSChain site with official branding and separate portal acce
   assert.match(html, /assets\/soschain-logo\.svg/);
   assert.match(html, /https:\/\/personal-st\.soschain\.app\/es/);
   assert.match(html, /https:\/\/professional-st\.soschain\.app\/es/);
-  assert.match(html, /SOSChain opera en el espacio europeo de datos de confianza Global Data Care/i);
+  assert.match(html, /SOSChain está conectado al espacio de datos europeo Global DataCare/i);
   assert.match(html, /Servicio de índice proporcionado por Fundación UNID \(beta\)/i);
   assert.doesNotMatch(html, /Servicio para personas proporcionado por Fundación UNID/i);
   assert.match(html, /Sitio web desarrollado por[\s\S]*?Connectech\.info/i);
-  assert.match(englishHtml, /SOSChain operates within Global Data Care, a trusted European data space/i);
+  assert.match(englishHtml, /SOSChain is connected to the European data space Global DataCare/i);
   assert.match(englishHtml, /Website developed by[\s\S]*?Connectech\.info/i);
   assert.match(html, /<span class="contact-email">&gt;contact&#64;soschain\.app&lt;<\/span>/i);
   assert.match(englishHtml, /<span class="contact-email">&gt;contact&#64;soschain\.app&lt;<\/span>/i);
@@ -367,6 +367,22 @@ test('includes a complete English edition of the three information pages', () =>
   assert.doesNotMatch(englishLeaflet, /Página|Crea tu|Tú mantienes|Llamadas privadas/i);
 });
 
+test('describes an independent data space with a current connection in both October editions', () => {
+  assert.match(leaflet, /Espacio independiente conectado al espacio de datos europeo <strong>Global DataCare<\/strong>/i);
+  assert.match(englishLeaflet, /Independent data space connected to the European data space <strong>Global DataCare<\/strong>/i);
+});
+
+test('lists the December visual presentation before the October overview in both languages', async () => {
+  assert.match(publicDocsIndex, /December 2026[\s\S]*October 2026/);
+  for (const language of ['ES', 'EN']) {
+    const filename = `SOSChain-visual-presentation-2026-12-${language}.pdf`;
+    assert.ok(publicDocsIndex.includes(`href="${filename}"`));
+    assert.ok((language === 'ES' ? html : englishHtml).includes(`href="docs/${filename}"`));
+    const pdf = await readFile(new URL(`../docs/${filename}`, import.meta.url));
+    assert.equal(pdf.subarray(0, 4).toString('ascii'), '%PDF');
+  }
+});
+
 test('publishes both three-page information PDFs from one bilingual docs page', () => {
   assert.match(publicDocsIndex, /<html lang="en">/);
   assert.match(publicDocsIndex, /SOSChain information/i);
@@ -498,7 +514,7 @@ test('keeps page-one icons clean and places the final service and patent details
   const pageThree = leaflet.match(/<section class="sheet page-three"[\s\S]*?<\/section>\s*<\/main>/)?.[0] ?? '';
 
   assert.doesNotMatch(pageOne, /<circle class="scene-warm"/);
-  assert.match(pageOne, /Parte del espacio de datos[\s\S]*Patentes relacionadas: US 11,636,776 · 11,960,454 · 12,057,202 · 12,183,439/);
+  assert.match(pageOne, /Espacio independiente[\s\S]*Patentes relacionadas: US 11,636,776 · 11,960,454 · 12,057,202 · 12,183,439/);
   assert.match(pageOne, /Servicio de Fundación UNID para personas · \(beta\)/);
   assert.doesNotMatch(pageOne, /<strong>Fase beta<\/strong>/i);
   assert.doesNotMatch(pageThree, /class="patent-note"/);
